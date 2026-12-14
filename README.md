@@ -71,4 +71,7 @@ procjene po korisniku i po nivou rizika), privremeno su isključeni.
 
 ## Autorstvo
 
-Backend (Java, Spring Boot) sam napisao samostalno. Ovo mi je prvi full-stack projekat.
+- **Backend** (Java, Spring Boot): cijeli sam napisao sam.
+- **Frontend** (Angular): dosta TypeScript koda sam napisao sam, a izgled (HTML i CSS) je generisan uz pomoć AI-ja.
+
+Ovo mi je prvi full-stack projekat.

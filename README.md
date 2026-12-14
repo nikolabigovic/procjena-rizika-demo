@@ -7,10 +7,6 @@
 Aplikacija za procjenu rizika od pranja novca i finansiranja terorizma za klijente (pravna lica),
 rađena po crnogorskom Zakonu o sprečavanju pranja novca i finansiranja terorizma i smjernicama FOJ-a.
 
-**Live:** https://spnft.me
-
-Demo nalog: korisničko ime `demo`, lozinka `demo1234`
-
 Korisnik unese klijenta i povezana fizička lica, ocijeni 84 indikatora rizika, a aplikacija izračuna
 nivo rizika i datum naredne procjene.
 
@@ -27,11 +23,11 @@ Ukupni rizik = prijetnja × ranjivost × posljedica
 
 | Ukupni rizik | Nivo | Naredna procjena |
 |---|---|---|
-| ≤ 5 | Niži | 12 mjeseci |
-| 5 – 20 | Srednje niži | 12 mjeseci |
-| 20 – 50 | Srednji | 6 mjeseci |
-| 50 – 95 | Srednje visok | 3 mjeseca |
-| 95 – 125 | Visok | 1 mjesec |
+| ≤ 5 | Niži | 24 mjeseca |
+| 5 – 20 | Srednje niži | 24 mjeseca |
+| 20 – 50 | Srednji | 12 mjeseci |
+| 50 – 95 | Srednje visok | 12 mjeseci |
+| 95 – 125 | Visok | 6 mjeseci |
 
 Klijent automatski dobija visok rizik ako je neko od povezanih lica politički eksponirano, ako nema
 upisanog stvarnog vlasnika, ako mu je šifra djelatnosti označena kao rizična, ili ako korisnik to ručno
@@ -42,7 +38,6 @@ označi uz obrazloženje. Procjena se može ispraviti samo u prvih 7 dana.
 - Backend: Java 26, Spring Boot 4.1, Spring Security + JWT, Spring Data JPA, MapStruct, Lombok
 - Frontend: Angular 22
 - Baza: MySQL 8, šema i šifarnici preko Liquibase-a
-- Deploy: Docker Compose (MySQL, backend, frontend na nginx-u, Caddy sa HTTPS-om) na Hetzner VPS-u
 
 ```
 backend/    Spring Boot REST API
@@ -67,7 +62,6 @@ Radi:
 - izloženost firme: prosječni rizik, broj klijenata sa i bez procjene, visokorizični klijenti, procjene koje uskoro ističu
 - admin panel: pregled i izmjena podataka firme, lista korisnika firme
 - podaci su odvojeni po firmi, a izmjene i brisanje provjeravaju da li zapis pripada firmi korisnika
-- Docker Compose i deploy na https://spnft.me
 
 Sljedeće: izmjena procjene, dodavanje i izmjena korisnika u admin panelu, tabela raspodjele po nivoima
 na izloženosti, izvještaji za štampu, fizička lica kao samostalni klijenti, unit testovi.
@@ -75,4 +69,6 @@ na izloženosti, izvještaji za štampu, fizička lica kao samostalni klijenti, 
 Endpointi koje frontend ne koristi, a nisu bili ograničeni na firmu (npr. pretrage fizičkih lica,
 procjene po korisniku i po nivou rizika), privremeno su isključeni.
 
-Ovo mi je prvi full-stack projekat, pa se kod još mijenja.
+## Autorstvo
+
+Backend (Java, Spring Boot) sam napisao samostalno. Ovo mi je prvi full-stack projekat.
